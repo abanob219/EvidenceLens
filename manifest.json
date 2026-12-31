@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "EvidenceLens — Claim Research Assistant",
+  "version": "0.1.0",
+  "description": "Check selected claims against reviewed source rules or year-specific World Bank data, and abstain when evidence is insufficient.",
+  "permissions": ["contextMenus", "storage"],
+  "optional_host_permissions": ["https://api.worldbank.org/*"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "action": {"default_title": "Open EvidenceLens"},
+  "icons": {"16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png"},
+  "minimum_chrome_version": "114"
+}

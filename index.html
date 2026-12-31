@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvidenceLens · Claim verification</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">E</span><div><strong>EvidenceLens</strong><span>Research assistant</span></div></div><span class="pill"><span class="dot"></span> Local by default</span></header>
+<main>
+  <section class="intro"><div class="eyebrow">EVIDENCE BEFORE OPINION</div><h1>Check the claim.<br><span>Follow the evidence.</span></h1><p>Compare a single factual statement with reviewed authoritative sources. When the evidence doesn’t settle it, we say so.</p></section>
+  <div class="grid">
+    <section class="card"><div class="section-head"><h2>01 · Your claim</h2><span>Private input</span></div>
+      <label for="claim">Select text on a webpage, or paste a complete statement below.</label>
+      <textarea id="claim" rows="5" placeholder="There are eight planets in our solar system."></textarea>
+      <div class="muted" id="count">0 / 600 characters</div>
+      <div class="actions"><button class="primary" id="check" type="button">Check evidence <span aria-hidden="true">→</span></button><button class="secondary" id="clear" type="button">Clear</button></div>
+      <h3>Try an example</h3><div id="examples" class="chips"></div>
+    </section>
+    <section class="card result" id="result" aria-live="polite"><div class="section-head"><h2>02 · Assessment</h2><span id="method">Waiting for input</span></div>
+      <div id="verdict" class="verdict neutral"><div class="icon" id="status-icon">?</div><div><span id="status-label">READY</span><h3 id="status-title">Enter a factual claim</h3></div></div>
+      <p id="explanation">The assistant will display the relevant evidence, source and scope. It does not declare an unsupported claim false.</p>
+      <div id="live-panel" hidden><p>Optional live World Bank lookup: only the country code, indicator and year are sent. No webpage or claim text is transmitted.</p><button id="live" class="primary" type="button">Compare official annual data</button></div>
+      <div id="citations"></div>
+    </section>
+  </div>
+  <section class="card research"><div class="section-head"><h2>03 · Research a claim beyond our coverage</h2><span>No automatic verdict</span></div>
+  <p>Open a search limited to a source family. You choose whether to send the text as a search query. Search results can help locate evidence, but they are not proof.</p>
+  <div class="actions"><label for="domain" class="sr-only">Source family</label><select id="domain"><option value="official">Government / official agencies</option><option value="science">NASA / NIST / USGS / NOAA</option><option value="health">CDC / NIH / WHO</option><option value="world">World Bank / UN / OECD</option><option value="papers">Research literature (PubMed)</option></select><button class="secondary" type="button" id="research">Open source search ↗</button></div></section>
+  <aside class="privacy"><strong>What this is (and isn’t)</strong><p>Version 0.1 is an educational, auditable rule-based agent with a limited English-language evidence catalog and one official live-data adapter. It does not scrape websites, use an LLM, assign credibility scores to people, or make universal truth judgments. New or subjective claims and ambiguous wording return “Insufficient evidence.” Read original sources and verify context independently, particularly for health, law, or finance.</p></aside>
+  <noscript>Enable JavaScript to use the local evaluator.</noscript>
+</main><footer>EvidenceLens v0.1 · Source-linked, privacy-first · No accounts or API keys</footer>
+<script type="module" src="ui.mjs"></script></body></html>
